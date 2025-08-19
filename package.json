@@ -1,0 +1,23 @@
+{
+  "name": "webfamily",
+  "version": "1.0.0",
+  "description": "A dynamic website for couples to share memories",
+  "main": "server.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd backend && npm run dev",
+    "client": "cd frontend && npm start",
+    "build": "cd frontend && npm run build",
+    "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "elk:start": "docker-compose up -d",
+    "elk:stop": "docker-compose down",
+    "elk:logs": "docker-compose logs -f",
+    "logs:search": "curl \"http://localhost:9200/webfamily-logs-*/_search?pretty\""
+  },
+  "keywords": ["couple", "memories", "photos", "love"],
+  "author": "WebFamily",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
